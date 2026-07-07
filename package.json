@@ -1,0 +1,21 @@
+{
+  "name": "tempmail",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Disposable temporary email service — monorepo root",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "test:smtp": "node server/scripts/send-test-email.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
